@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metas Financeiras | NexusInvest</title>
+
+    <link href='https://fonts.googleapis.com/css?family=Poppins:wght@400;500;600;700&display=swap' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-md5@0.7.3/src/md5.min.js"></script>
+    
+   <!--  <script src="assets/js/modulos/main.js"></script>
+    <script src="assets/js/login.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = User.getUser();
+            if (user) {
+                const nameEl = document.querySelector('.name');
+                const roleEl = document.querySelector('.role');
+                const profileArea = document.querySelector('.user-profile');
+
+                if (nameEl) nameEl.textContent = user.nome;
+                if (roleEl) roleEl.textContent = user.perfil || "Investidor";
+                if (profileArea) {
+                    if (!profileArea.querySelector('img')) {
+                        const img = document.createElement('img');
+                        img.src = user.foto;
+                        img.alt = "Avatar";
+                        profileArea.appendChild(img);
+                    }
+                }
+            } else {
+                // Se o Java for controlar a sessão no futuro, você pode remover esse redirecionamento em JS
+                window.location.href = "login.html";
+            }
+
+
+            const btns = Array.from(document.getElementsByClassName("btn-menu"));
+            loadButtons(btns);
+
+            const logoutBtn = document.getElementById('LogOutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function () {
+                    logoutUser();
+                });
+            }
+            
+            // Script para exibir a mensagem vinda do Java, se houver
+            const msgInput = document.getElementById('msg');
+            if(msgInput && msgInput.value.trim() !== "") {
+                alert(msgInput.value);
+            }
+        });
+    </script> -->
+    
+    
+</head>
+
+<body class="layout-dashboard">
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-group">
+                    <i class="fa-solid fa-chart-simple"></i> FinTure
+                </div>
+
+                <button id="mobile-menu-btn" class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="menu">
+                <button class="btn-menu" value="dashBoard.html"><i class="fa-solid fa-house"></i> Dashboard</button>
+                <button class="btn-menu" value="notices.html"><i class="fa-sharp-duotone fa-solid fa-newspaper"></i>
+                    Notícias</button>
+                <button class="btn-menu" value="simulation.html"><i class="fa-solid fa-money-bill-transfer"></i>
+                    Simulações</button>
+                <button class="active" value="/metas"><i class="fa-solid fa-bullseye"></i> Metas</button>
+                <button class="btn-menu" value="forum.html"><i class="fa-solid fa-message"></i> Fórum</button>
+                <button class="btn-menu" value="tutorials.html"><i class="fa-solid fa-clapperboard"></i>
+                    Tutoriais</button>
+            </nav>
+
+            <div class="menu-footer">
+                <button class="btn-menu" value="settings.html"><i class="fa-solid fa-gear"></i> Configurações</button>
+                <button id="LogOutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="top-bar">
+                <div class="header-welcome">
+                    <h2>Minhas Metas</h2>
+                    <span class="breadcrumbs">Home / Metas Financeiras</span>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Pesquisar metas...">
+                </div>
+
+                <div class="header-actions">
+                    <div class="user-profile">
+                        <div class="user-info">
+                            <span class="name">Carregando...</span>
+                            <span class="role">...</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="metas-module">
+                <div class="container" style="padding: 0; margin: 0; max-width: 100%;">
+
+                    <input type="hidden" id="msg" name="msg" value="">
+
+                    <UMA-META>
+
+                    <LISTAR-METAS>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
